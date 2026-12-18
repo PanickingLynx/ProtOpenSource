@@ -1,0 +1,11 @@
+[package]
+name = "protopensource-core"
+description = "Hardware-independent core logic (framebuffer, sprites, visor state machine) for the ProtOpenSource Protogen visor."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+embedded-graphics = { workspace = true }
+embedded-graphics-core = { workspace = true }

@@ -1,0 +1,25 @@
+[package]
+name = "protopensource-firmware"
+description = "ESP32 (Xtensa) bare-metal firmware for the ProtOpenSource Protogen visor."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[[bin]]
+name = "protopensource-firmware"
+path = "src/main.rs"
+test = false
+doctest = false
+bench = false
+
+[dependencies]
+protopensource-core = { path = "../protopensource-core" }
+esp-hal = { version = "1.0", features = ["esp32", "unstable"] }
+esp-bootloader-esp-idf = { version = "0.7", features = ["esp32"] }
+esp-backtrace = { version = "0.21", features = ["esp32", "panic-handler", "println"] }
+# Backend for esp-backtrace's panic output: the classic ESP32 console is UART0.
+esp-println = { version = "0.19", default-features = false, features = ["esp32", "uart"] }
+critical-section = "1.2"
+nb = "1.1"
