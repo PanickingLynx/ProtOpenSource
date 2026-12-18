@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/protopensource-core",
+    "crates/protopensource-firmware",
+]
+
+[workspace.package]
+version = "1.5.0"
+edition = "2024"
+license = "MIT"
+authors = ["PanickingLynx"]
+
+[workspace.dependencies]
+embedded-graphics-core = "0.4"
+embedded-graphics = "0.8"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+debug-assertions = false
+incremental = false
+lto = "fat"
+opt-level = 3
+overflow-checks = false

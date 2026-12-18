@@ -1,0 +1,12 @@
+[target.xtensa-esp32-none-elf]
+runner = "espflash flash --monitor"
+rustflags = [
+    "-C", "link-arg=-nostartfiles",
+    "-C", "link-arg=-Tlinkall.x",
+]
+
+# The Xtensa target ships no prebuilt `core`; the `+esp` nightly toolchain
+# rebuilds it from rust-src. Stable cargo (used for host x86_64 tests of
+# protopensource-core) ignores this `[unstable]` table entirely.
+[unstable]
+build-std = ["core"]
